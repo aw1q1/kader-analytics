@@ -1,0 +1,39 @@
+{
+  "name": "KADER 2026",
+  "dataColors": ["#2B6CB8", "#C85A17", "#12977B", "#8C5BB5", "#D99A0B", "#C2416B", "#5C6B7A", "#9AA5B1"],
+  "foreground": "#0B2545",
+  "foregroundNeutralSecondary": "#465672",
+  "foregroundNeutralTertiary": "#8A93A0",
+  "background": "#FFFFFF",
+  "backgroundLight": "#FBFAF6",
+  "backgroundNeutral": "#D8D2C4",
+  "tableAccent": "#0B2545",
+  "good": "#2E7D32",
+  "neutral": "#D99A0B",
+  "bad": "#B3261E",
+  "maximum": "#0B2545",
+  "center": "#9AA5B1",
+  "minimum": "#EEF1F5",
+  "hyperlink": "#2B6CB8",
+  "textClasses": {
+    "callout": { "fontSize": 28, "fontFace": "Segoe UI Semibold", "color": "#0B2545" },
+    "title":   { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0B2545" },
+    "header":  { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0B2545" },
+    "label":   { "fontSize": 10, "fontFace": "Segoe UI", "color": "#465672" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#D8D2C4" } }, "radius": 4 }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#0B2545" } }, "fontSize": 12 }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F4F1EA" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#F4F1EA" } }, "transparency": 0 }]
+      }
+    }
+  }
+}

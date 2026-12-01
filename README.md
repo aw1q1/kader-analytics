@@ -31,3 +31,23 @@
 ## 📄 الترخيص (Licensing)
 * **الكود البرمجي (Code):** مرخص بموجب **[MIT License](LICENSE)** للاستخدام والتطوير البرمجي الحر.
 * **البيانات والتقارير (Data & Dashboards):** مرخصة بموجب **CC BY-NC 4.0** (للاستخدام التعليمي وغير التجاري فقط مع الإشارة للمصدر).
+
+## Run the data pipeline
+
+Requirements: Python 3.11+, SQL Server Express with `sqlcmd`, a YouTube Data API v3 key.
+
+```powershell
+pip install -r requirements.txt
+copy .env.example .env          # then paste your key into .env
+python scripts/01_discover_channels.py   # candidates -> data/candidates/channel_candidates.xlsx
+# review the include column, save as data/channel_master.xlsx
+python scripts/02_collect_data.py        # raw JSON -> data/raw/<freeze date>/
+python scripts/03_build_tables.py        # star schema CSVs -> data/processed/
+python scripts/04_compute_kii.py         # Python reference KII
+.\sql\run_all.ps1                        # build the KADER database in SQL Server
+python tests/test_reconciliation.py      # Python vs SQL, tolerance 0.01
+```
+
+Offline check without an API key: set `KADER_DATA` to an empty folder, run `python tests/make_fake_raw.py`, then steps 03, 04, `run_all.ps1 -DataPath <folder>\processed` and the reconciliation test.
+
+Raw and processed data stay out of this public repo (see `.gitignore`); the team shares them through a private Drive folder.

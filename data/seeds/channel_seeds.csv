@@ -1,0 +1,52 @@
+category_code,handle,channel_id,channel_name_checked,note
+S1,thmanyah,UCQPalfEYxVLs8nEB4LutApQ,ثمانية,
+S1,ABtalks,UCUgpEOv92-iovYJWZi7tT6A,#ABtalks,
+S1,BigTimePodcast,UCGdkb-wBvMN25mxaDsrrlfg,Big Time Podcast,
+S1,sardeafterdinner,UCO-EAGJKWzlvb0RjtKtE70A,Sarde After Dinner - سردة,
+S1,Abajora,UCrPpkIGpjy4CXC2EsmsCjRw,Abajora Podcast,
+S1,SardPodcast,UC_n4Ch6uVKGHkEXkNXDbpBg,Sard Podcast,
+S1,mi2a,UCBfmICleOqTxbbB7uDPAEvQ,MI2A,
+S1,meempodcast,UC7M2-UdMb7-emN3elx3910w,Meem,
+S1,podcastarabi,UCeIfD3azas0kYiyUDVzTLDg,بودكاست بالعربي,
+S1,AsharqPodcasts,UCAzh6ULvUWTp_q6JJZW6zVQ,Asharq Podcasts | الشرق بودكاست,media company channel; check the exclusion rule
+S2,Da7ee7,UCqW7G8SmyeEeQYzLOk5tdSg,Da7ee7 - الدحيح,same creator as AlDa7ee7; keep only the main channel
+S2,AlDa7ee7,UCl038jRwVaue2aPDD094USQ,الدحيح _ Da7ee7,same creator as Da7ee7; keep only the main channel
+S2,ElzeroWebSchool,UCSNkfKl4cU-55Nm-ovsvOHQ,Elzero Web School,
+S2,AdelNasim,UCa--uYErOqjm8qT576P1hMQ,Adel Nasim,
+S2,kibreet,UCWsHxb9wW2NJDMJGOAmCiHQ,Kibreet,media company channel; check the exclusion rule
+S2,ElmTube,UCXqW4k274Nld6DD8Fxhmulw,ElmTube,
+S2,AhmedAbouzaid,UCDVfKDkQ-1Eu3WYWLhPkkow,ahmed abouzaid,
+S2,Codezilla,UCveX_0uBOHVHbpV838OGXVA,Codezilla,
+S3,FaisalAlsaif,UC3yVdHtZ-681V7Tr2u7NCWg,Faisal Alsaif,
+S3,ArabHardware,UC4hJegNmN0gKiJMgVk3icHg,Arabhardware - عرب هاردوير,
+S3,TechnoArab,UCrEGNgTlPnrNuk1F2smSFug,TechnoArab,
+S3,AmmarTech,UCp8jnG_DrZeoKlJoTgPs-jA,AMMAR TECH,
+S3,SaudiTech,UC52PgVlE86LjYtw6W5vozxg,سعودي تك - Saudi TECH,
+S3,TechPlus,UCwWaeAdnYQ3WB_vpmEe7Uqw,techplus,
+S3,AhmedSaadTech,UC6VvixpDgrEuhhsfRtyluDA,AhmedSaadTech,
+S4,AboFlah,UCqq5n-Oe-r1EEHI3yvhVJcA,AboFlah,
+S4,joehattab,UCe6eisvsctSPvBhmincn6kA,Joe HaTTab,
+S4,MoVlogs,UC_hoQDD6zKcIqpIYLsFbBeA,Mo Vlogs,
+S4,OssyMarwah,UCwBGFE-r7YeFFHT7JmxWPgg,Ossy Marwah I اوسي مروة,
+S4,BessanIsmail,UCWKF7jRIPLVBcnE2p993yAg,Bessan Ismail - بيسان اسماعيل,
+S4,shawarvlogs,UCUSdNXmG2LlNS01ptoq24MA,Shawar,
+S4,noorstars,UChOPyo-uWLVi5uO53mSBX-w,Noor Stars,
+S4,bo3di,UCbStXPmHzmFEcwbQ8N7UyzQ,Bodi بودي,
+S4,SaudBrothers,UCVXFRM2jUeYyrp2Y9laB8WA,Saud Brothers,same creator as SaudBrothersGaming; keep one
+S5,MoneyTalksArabic,UCrHhPwm9WQFANMnWAYrO_3A,Money Talks - الفلوس بتتكلم,
+S5,Sharkawy,UCRNeP5QdrPlbFqI6fLXvItA,Ahmed Elsharkawy,
+S5,HeshamZaki,UCTDv-HYxJaPeLOUYE-VxoFA,Hesham Zaki,
+S5,karimesmail,UCqkevHEiHprdcnX7DBtHvcg,Karim Esmail,
+S5,waleedalkhateeb,UC4acyW526-9m7QYSXTTwYLA,Waleed Alkhateeb,
+S5,AhmedAbuzaid,UCJAOyR_UrwDYizWem8iBAMQ,Ahmed Abu zaid,
+S6,BanderitaX,UCxEGVXh6fi-XYo58NZrbIHQ,BanderitaX,
+S6,FFearFFul,UCluPPa2FoTzks_JupmO4KkA,FFearFFul,
+S6,SaudBrothersGaming,UCsx34Mgq868blrmlALy9lJQ,Saud Brothers Gaming,same creator as SaudBrothers; keep one
+S6,7amodaGaming,UCd3tykw91aVV0QfD-gnBsgg,7AMODA GAMING,
+S6,xSMA333,UCTGjKq1PZRXFMdsM1C39BMg,xSMA333,
+S6,Raydin,UCT-RccsO9vCPGTLTgFhSYeA,Raidin,mostly a Kick streamer; check uploads
+S6,maherco,UClbDlxsqeH0UBjicfyGE1Fw,Maherco,mostly a Kick streamer; check uploads
+S6,Bougassaa,UCfTWmes3g0Vq166_DHMLQ-g,BOUGASSAA,
+S6,MrBossFTW,UC0PMQXAwF6O6aeTpv962miA,MrBossFTW,videos are mostly in English; check the eligibility rule
+S6,OsamaGaming,UChpEeUVQfJrbBSnHijZ5A3g,OsamaGaming,
+S6,Draggy,UCPjq3-8X6r9Af-Ud-cIdqWA,Draggy,
