@@ -216,3 +216,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- KADER ----
+# API data stays off the public repo (YouTube API policies, commenter privacy).
+# Share it through the team's private Drive folder instead.
+data/raw/
+data/processed/
+data/candidates/
+data/channel_master.xlsx
+logs/
+*.pbix.bak
+data/gold/
