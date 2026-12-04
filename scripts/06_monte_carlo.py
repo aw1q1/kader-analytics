@@ -22,7 +22,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from kader import settings as S  # noqa: E402
 
-COMPONENTS = ["E", "R", "M", "C", "S"]
+COMPONENTS = S.KII_COMPONENTS
 
 
 def main() -> None:
@@ -34,7 +34,7 @@ def main() -> None:
 
     comp = pd.read_csv(S.PROCESSED / "channel_components.csv")
     comp = comp[comp["is_eligible"] == 1].reset_index(drop=True)
-    scores = comp[[f"{c}_score" for c in COMPONENTS]].to_numpy(dtype=float)     # n x 5
+    scores = comp[[f"{c}_score" for c in COMPONENTS]].to_numpy(dtype=float)     # n x k
     present = ~np.isnan(scores)
     scores = np.nan_to_num(scores)
     used = present.any(axis=0)                     # drop a component nobody has (e.g. S)

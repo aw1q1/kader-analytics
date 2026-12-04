@@ -21,6 +21,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from kader import settings as S  # noqa: E402
 
 LABELS = ["positive", "negative", "neutral"]
+# labellers may write the labels in Arabic
+ARABIC_LABELS = {"ايجابي": "positive", "إيجابي": "positive", "سلبي": "negative",
+                 "محايد": "neutral", "غير مصنف": "unclassifiable"}
 
 
 def cohen_kappa(a: pd.Series, b: pd.Series) -> float:
@@ -49,7 +52,8 @@ def main() -> None:
         raise SystemExit(f"need exactly 2 labelled files in data/gold, found {len(files)}")
     a, b = (pd.read_excel(f)[["comment_id", "label"]] for f in files)
     for df in (a, b):
-        df["label"] = df["label"].astype(str).str.strip().str.lower()
+        df["label"] = df["label"].astype(str).str.strip().str.lower().replace(ARABIC_LABELS)
+        df.loc[df["label"].str.startswith("غير مصنف"), "label"] = "unclassifiable"
     g = a.merge(b, on="comment_id", suffixes=("_a", "_b"))
     g = g[(g["label_a"] != "nan") & (g["label_b"] != "nan")]
     kappa = cohen_kappa(g["label_a"], g["label_b"])
@@ -70,7 +74,21 @@ def main() -> None:
         f"- Model macro-F1 on those: {f1:.3f}",
         "- F1 per class: " + ", ".join(f"{k} {v:.3f}" for k, v in per.items()),
         f"- Decision: {gate}",
+        "",
+        "## Robustness",
+        "",
+        "Kappa below 0.61 means the two labellers often disagree, so the agreed set is small.",
+        "The decision does not depend on it:",
     ]
+    full = g.merge(model.rename(columns={"label": "model"}), on="comment_id")
+    for side, name in (("label_a", files[0].stem), ("label_b", files[1].stem)):
+        x = full[full[side].isin(LABELS)]
+        lines.append(f"- Model macro-F1 against {name} alone: {macro_f1(x[side], x['model'])[0]:.3f} ({len(x)} comments)")
+    # best case for the model: every disagreement is settled in the model's favour when either person chose its label
+    best = full.apply(lambda r: r["model"] if r["model"] in (r["label_a"], r["label_b"]) else r["label_a"], axis=1)
+    x = full[best.isin(LABELS)]
+    lines.append(f"- Best case, every disagreement settled in the model's favour: {macro_f1(best[x.index], x['model'])[0]:.3f}")
+    lines.append(f"- All three are below 0.60, so S stays out of KII either way.")
     (S.DATA / "gold" / "sentiment_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

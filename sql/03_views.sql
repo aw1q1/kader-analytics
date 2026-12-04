@@ -159,13 +159,15 @@ FROM dbo.dim_channel ch
 LEFT JOIN x ON x.channel_id = ch.channel_id;
 GO
 
-/* 5. KII per channel and profile. Weights of NULL scores drop out. */
+/* 5. KII per channel and profile. Weights of NULL scores drop out.
+   S is not part of KII: it failed the accuracy gate (macro-F1 < 0.60, step 5c),
+   so it stays in vw_channel_components as a separate indicator. */
 CREATE OR ALTER VIEW dbo.vw_kii AS
 WITH long_scores AS (
     SELECT c.channel_id, v.component, v.score
     FROM dbo.vw_channel_components c
     CROSS APPLY (VALUES ('E', c.e_score), ('R', c.r_score), ('M', c.m_score),
-                        ('C', c.c_score), ('S', c.s_score)) v(component, score)
+                        ('C', c.c_score)) v(component, score)
     WHERE c.is_eligible = 1
 ),
 k AS (

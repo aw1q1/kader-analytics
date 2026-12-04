@@ -78,7 +78,12 @@ SIZE_TIERS = [  # (upper bound exclusive, label)
     (10_000_000, "Macro"), (float("inf"), "Mega"),
 ]
 
-PROFILES = {  # weights in percent; S is dropped automatically when NULL
+# Components that enter KII. S (sentiment) failed the accuracy gate in step 5c
+# (macro-F1 below 0.60 against the gold set), so it is reported on its own and
+# its weight is spread over the other four in proportion. See data/gold/sentiment_report.md.
+KII_COMPONENTS = ["E", "R", "M", "C"]
+
+PROFILES = {  # design weights in percent; components missing from KII_COMPONENTS or NULL drop out
     "Balanced":              {"E": 30, "R": 20, "M": 15, "C": 15, "S": 20},
     "Brand Awareness":       {"E": 15, "R": 40, "M": 25, "C": 10, "S": 10},
     "Community Trust":       {"E": 30, "R": 10, "M": 10, "C": 15, "S": 35},

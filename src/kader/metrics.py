@@ -101,8 +101,8 @@ def kii(components: pd.DataFrame, profiles: dict[str, dict[str, float]] | None =
     elig = components[components["is_eligible"] == 1]
     out = []
     for name, weights in profiles.items():
-        num = sum(weights[c] * elig[f"{c}_score"].fillna(0) for c in COMPONENTS)
-        den = sum(weights[c] * elig[f"{c}_score"].notna() for c in COMPONENTS)
+        num = sum(weights[c] * elig[f"{c}_score"].fillna(0) for c in S.KII_COMPONENTS)
+        den = sum(weights[c] * elig[f"{c}_score"].notna() for c in S.KII_COMPONENTS)
         part = pd.DataFrame({"channel_id": elig["channel_id"], "profile": name, "kii": num / den})
         part["rank"] = part["kii"].round(6).rank(method="min", ascending=False).astype(int)
         out.append(part)
