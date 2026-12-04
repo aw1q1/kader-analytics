@@ -6,9 +6,11 @@
 ![Code license](https://img.shields.io/badge/Code-MIT-green)
 ![Data license](https://img.shields.io/badge/Data-CC%20BY--NC%204.0-lightgrey)
 
-KADER ranks Arab YouTube creators by how their audience responds to their videos; subscriber count plays no part in the score. It collects public data through the YouTube Data API v3, scores every channel on five components and combines them into the KADER Impact Index (KII), a 0 to 100 score that a brand can weight toward its own campaign goal.
+KADER ranks Arab YouTube creators by how their audience responds to their videos; subscriber count plays no part in the score. It collects public data through the YouTube Data API v3, scores every channel on five components and combines four of them into the KADER Impact Index (KII), a 0 to 100 score that a brand can weight toward its own campaign goal. The fifth, audience sentiment, is reported on its own.
 
-This is the graduation project of team MNF5_DAT1_S1 in the DEPI Junior Data Analyst track. Python handles collection and scoring, SQL Server holds the warehouse, and Power BI carries the dashboard. The data pipeline is finished; the dashboard and documentation are in progress for the final presentation on 4 December 2026.
+This is the graduation project of team MNF5_DAT1_S1 in the DEPI Junior Data Analyst track. Python handles collection and scoring, SQL Server holds the warehouse, and Power BI carries a seven-page dashboard. The project was delivered for the final presentation on 4 December 2026.
+
+The full project documentation (planning, literature review, requirements, design, implementation, testing and a user manual for the dashboard) is in [docs/KADER_Project_Documentation.pdf](docs/KADER_Project_Documentation.pdf).
 
 ## Scope
 
@@ -37,9 +39,11 @@ The pull holds 13,872 videos (13,274 inside the window, 3,909 of them long and n
 | C, consistency | 0.5 × 1 / (1 + CV of days between uploads) + 0.5 × share of months with at least one upload |
 | S, sentiment | (positive − negative) / classifiable comments. Needs at least 50 classifiable comments, otherwise empty. |
 
-Each raw value is turned into a 0 to 100 score by percent rank across the ranked channels (the SQL `PERCENT_RANK` definition, times 100). KII is the weighted mean of the scores a channel has. When a component is empty, it drops out and the remaining weights are rescaled. In the current pull, 12 channels have no momentum score and 2 have no sentiment score.
+Each raw value is turned into a 0 to 100 score by percent rank across the ranked channels (the SQL `PERCENT_RANK` definition, times 100). KII is the weighted mean of the scores a channel has. When a component is empty, it drops out and the remaining weights are rescaled. In the current pull, 12 channels have no momentum score.
 
-The weights depend on what the brand wants from the campaign:
+S is calculated and reported but does not count toward KII, because the sentiment model failed the accuracy check described below. Its weight is spread over E, R, M and C in proportion.
+
+The design weights depend on what the brand wants from the campaign:
 
 | Profile | E | R | M | C | S |
 |---|---|---|---|---|---|
@@ -52,17 +56,21 @@ The weights depend on what the brand wants from the campaign:
 
 Comments are labelled with [CAMeL-Lab/bert-base-arabic-camelbert-da-sentiment](https://huggingface.co/CAMeL-Lab/bert-base-arabic-camelbert-da-sentiment), a model trained on dialectal Arabic. Comments shorter than three words, written mostly in Latin script, or flagged as spam are marked unclassifiable and left out of S.
 
-S is provisional until the model has been checked against people. Two team members label the same 200 comments separately. Their agreement is measured with Cohen's kappa (0.61 or higher is the target), and the model is then scored by macro-F1 on the comments they agree on. At 0.70 or above S keeps its full weight; between 0.60 and 0.70 its weight drops to 10; below 0.60 it leaves KII and is shown as a separate indicator.
+Before S could count, the model had to be checked against people. Two team members labelled the same 200 comments separately. Their agreement is measured with Cohen's kappa (0.61 or higher is the target), and the model is then scored by macro-F1 on the comments they agree on. At 0.70 or above S keeps its full weight; between 0.60 and 0.70 its weight drops to 10; below 0.60 it leaves KII and is shown as a separate indicator.
+
+Result: kappa was 0.42 and the model's macro-F1 on the 120 agreed comments was 0.39, so S left KII. The model mostly fails on negative and neutral comments. Because the labellers agreed less than planned, `05c` also scores the model against each labeller alone (0.32 and 0.46) and with every disagreement settled in the model's favour (0.53). All three are under 0.60, so the decision holds either way.
 
 ## How the results are checked
 
 - `sql/04_dq_tests.sql` runs nine pass/fail tests on the warehouse, for example that likes never exceed views, that every video has exactly one stats row and that profile weights sum to 100.
 - `tests/test_reconciliation.py` compares the KII computed in Python with the KII computed by the SQL views, within 0.01. On the 1 December pull all 240 channel-profile pairs match.
-- `scripts/06_monte_carlo.py` draws 10,000 weight sets around the Balanced profile (Dirichlet, concentration 20) and records how often each channel ranks first, in the top 3 and in the top 10. No channel ranks first in more than 32% of the draws, so the leading channels are close and their order depends on the weights.
+- `scripts/06_monte_carlo.py` draws 10,000 weight sets around the Balanced profile (Dirichlet, concentration 20) and records how often each channel ranks first, in the top 3 and in the top 10. The Balanced leader ranks first in 65% of the draws and in the top 3 in 95%; the next two channels are close behind and swap places often.
+- `scripts/05c_evaluate_sentiment.py` checks the sentiment model against the human gold set and writes the gate decision for S.
 
 ## Repository layout
 
 ```
+docs/            project documentation (PDF)
 src/kader/       settings, YouTube API client, KII metrics
 scripts/         numbered pipeline steps, 01 to 06
 sql/             schema, load, views, data-quality tests, run_all.ps1
@@ -104,12 +112,12 @@ Raw API responses, comments, the gold set and the channel review files are kept 
 
 ## Team
 
-- Ali Eisawy, project lead: channel selection, data collection, sentiment, KII, executive page
-- Sara Saeed: Power BI master file and theme, categories, podcasts and methodology page
-- Nour Abo El-Leil: leaderboard page, user manual
+- Ali Eisawy, project lead: channel selection, data collection, KII, sentiment model, Power BI master file and merge, executive and methodology pages, documentation and presentation
+- Sara Saeed: SQL Server warehouse, categories and podcasts page
+- Nour Abo El-Leil: leaderboard page
 - Marwan El-Malla: creator profile page with cost calculator, gold-set labelling
-- Adham Menshawy: audience and sentiment page, gold-set labelling, English documentation
-- Habiba Salama: SQL Server warehouse, content strategy page, presentation deck
+- Adham Menshawy: audience and sentiment page, gold-set labelling
+- Habiba Salama: content strategy page
 
 ## License
 
