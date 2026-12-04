@@ -12,6 +12,31 @@ This is the graduation project of team MNF5_DAT1_S1 in the DEPI Junior Data Anal
 
 The full project documentation (planning, literature review, requirements, design, implementation, testing and a user manual for the dashboard) is in [docs/KADER_Project_Documentation.pdf](docs/KADER_Project_Documentation.pdf).
 
+## Dashboard
+
+The admin of the Power BI account we use has turned off Publish to web, so the report has no public link. The .pbix file is part of the submission package, and the seven pages below are screenshots of it after the data freeze.
+
+### Overview
+![Overview page](docs/img/p1_overview.png)
+
+### Leaderboard
+![Leaderboard page](docs/img/p2_leaderboard.png)
+
+### Creator
+![Creator page](docs/img/p3_creator.png)
+
+### Categories
+![Categories page](docs/img/p4_categories.png)
+
+### Audience
+![Audience page](docs/img/p5_audience.png)
+
+### Content
+![Content page](docs/img/p6_content.png)
+
+### Methodology
+![Methodology page](docs/img/p7_method.png)
+
 ## Scope
 
 The study covers 60 channels, ten per category. In each category, the seven biggest qualifying channels by subscribers sit next to three from the 100K to 1M band. A channel qualifies when it has at least 100K subscribers, uploaded after 1 August 2026, and at least 30% of the letters in its name, description and latest video titles are Arabic. Every channel on the final list was then reviewed by hand for Arabic content and category fit.
@@ -70,7 +95,7 @@ Result: kappa was 0.42 and the model's macro-F1 on the 120 agreed comments was 0
 ## Repository layout
 
 ```
-docs/            project documentation (PDF)
+docs/            project documentation (PDF) and dashboard screenshots
 src/kader/       settings, YouTube API client, KII metrics
 scripts/         numbered pipeline steps, 01 to 06
 sql/             schema, load, views, data-quality tests, run_all.ps1
