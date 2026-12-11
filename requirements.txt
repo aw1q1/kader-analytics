@@ -2,3 +2,6 @@ requests>=2.31
 pandas>=2.2
 numpy>=1.26
 openpyxl>=3.1
+# sentiment step only (scripts/05b_sentiment.py); the versions the project ran with
+transformers>=5.24
+torch>=2.12

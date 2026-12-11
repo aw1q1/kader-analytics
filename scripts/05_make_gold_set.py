@@ -1,4 +1,4 @@
-"""Step 5a: draw the 200-comment gold set for manual labelling.
+"""Step 5a: draw the 200-comment gold set for two labellers.
 
 Takes a stratified random sample (about 33 per category, spam and empty
 comments left out) from data/processed/fact_comment.csv and writes one

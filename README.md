@@ -8,7 +8,7 @@
 
 KADER ranks Arab YouTube creators by how their audience responds to their videos; subscriber count plays no part in the score. It collects public data through the YouTube Data API v3, scores every channel on five components and combines four of them into the KADER Impact Index (KII), a 0 to 100 score that a brand can weight toward its own campaign goal. The fifth, audience sentiment, is reported on its own.
 
-This is the graduation project of team MNF5_DAT1_S1 in the DEPI Junior Data Analyst track. Python handles collection and scoring, SQL Server holds the warehouse, and Power BI carries a seven-page dashboard. The project was delivered for the final presentation on 4 December 2026.
+This is the graduation project of team MNF5_DAT1_S1 in the DEPI Junior Data Analyst track. Python handles collection and scoring, SQL Server holds the warehouse, and Power BI carries a seven-page dashboard. It was built for the DEPI project discussion on 12 December 2026, with the final submission on 15 December 2026.
 
 The full project documentation (planning, literature review, requirements, design, implementation, testing and a user manual for the dashboard) is in [docs/KADER_Project_Documentation.pdf](docs/KADER_Project_Documentation.pdf).
 
@@ -106,7 +106,7 @@ data/seeds/      starting list of channels for discovery
 
 ## Running the pipeline
 
-You need Python 3.11 or newer, SQL Server Express with `sqlcmd`, and a YouTube Data API v3 key. A full run uses about 8,200 units of the 10,000 daily quota.
+You need Python 3.11 or newer, SQL Server Express with `sqlcmd`, and a YouTube Data API v3 key. The sentiment step (05b) also needs `transformers` and `torch`, both in `requirements.txt`; the CPU build of torch is enough. A full run uses about 8,200 units of the 10,000 daily quota.
 
 ```powershell
 pip install -r requirements.txt
