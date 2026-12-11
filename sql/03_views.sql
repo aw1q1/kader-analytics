@@ -27,16 +27,18 @@ WHERE v.is_short = 0
 GO
 
 /* 1b. Every video in the window with ready-made groupings for Power BI
-       (P4 categories, P6 content strategy). Times are converted to Cairo. */
+       (P4 categories, P6 content strategy). Times are converted to Cairo:
+       published_at is UTC, and 'Egypt Standard Time' follows Egypt's summer
+       time (UTC+3 from late April to late October since 2023). */
 CREATE OR ALTER VIEW dbo.vw_video_detail AS
 SELECT v.video_id,
        v.channel_id,
        ch.category_code,
        v.title,
        v.publish_date,
-       CAST(SWITCHOFFSET(CAST(v.published_at AS DATETIMEOFFSET), '+02:00') AS DATETIME2(0)) AS published_cairo,
-       DATENAME(WEEKDAY, SWITCHOFFSET(CAST(v.published_at AS DATETIMEOFFSET), '+02:00'))   AS weekday_cairo,
-       DATEPART(HOUR, SWITCHOFFSET(CAST(v.published_at AS DATETIMEOFFSET), '+02:00'))      AS hour_cairo,
+       CAST(v.published_at AT TIME ZONE 'UTC' AT TIME ZONE 'Egypt Standard Time' AS DATETIME2(0)) AS published_cairo,
+       DATENAME(WEEKDAY, v.published_at AT TIME ZONE 'UTC' AT TIME ZONE 'Egypt Standard Time')     AS weekday_cairo,
+       DATEPART(HOUR, v.published_at AT TIME ZONE 'UTC' AT TIME ZONE 'Egypt Standard Time')        AS hour_cairo,
        v.duration_s,
        CASE WHEN v.is_short = 1          THEN '0 Short (<=3 min)'
             WHEN v.duration_s < 600      THEN '1 3-10 min'
