@@ -8,7 +8,7 @@
 
 KADER ranks Arab YouTube creators by how their audience responds to their videos; subscriber count plays no part in the score. It collects public data through the YouTube Data API v3, scores every channel on five components and combines four of them into the KADER Impact Index (KII), a 0 to 100 score that a brand can weight toward its own campaign goal. The fifth, audience sentiment, is reported on its own.
 
-This is the graduation project of team MNF5_DAT1_S1 in the DEPI Junior Data Analyst track. Python handles collection and scoring, SQL Server holds the warehouse, and Power BI carries a seven-page dashboard. It was built for the DEPI project discussion on 12 December 2026, with the final submission on 15 December 2026.
+This is the graduation project of team A7na G3anen Data w flos (Team ID 150, class group MNF5_DAT1_S1) in the DEPI Junior Data Analyst track. Python handles collection and scoring, SQL Server holds the warehouse, and Power BI carries a seven-page dashboard. The team presented it at the DEPI project discussion on 12 December 2026 and submitted the final version on 15 December 2026.
 
 The full project documentation (planning, literature review, requirements, design, implementation, testing and a user manual for the dashboard) is in [docs/KADER_Project_Documentation.pdf](docs/KADER_Project_Documentation.pdf).
 
